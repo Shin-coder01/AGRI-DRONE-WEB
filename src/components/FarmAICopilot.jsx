@@ -72,7 +72,6 @@ function ChatMark() {
 
 export default function FarmAICopilot({ selectedCountryCode }) {
   const country = getCountryByCode(selectedCountryCode);
-  const countryDrones = drones.filter((drone) => drone.countries.includes(selectedCountryCode));
   const [isOpen, setIsOpen] = useState(false);
   const [isHeroVisible, setIsHeroVisible] = useState(true);
   const [draft, setDraft] = useState("");
@@ -92,6 +91,16 @@ export default function FarmAICopilot({ selectedCountryCode }) {
   const replyTimerRef = useRef(null);
 
   useEffect(() => () => window.clearTimeout(replyTimerRef.current), []);
+
+  useEffect(() => {
+    const openFromNavigation = (event) => {
+      triggerRef.current = event.detail?.trigger || null;
+      setIsOpen(true);
+    };
+
+    window.addEventListener("farm-ai:open", openFromNavigation);
+    return () => window.removeEventListener("farm-ai:open", openFromNavigation);
+  }, []);
 
   useEffect(() => {
     if (!heroRef.current || !("IntersectionObserver" in window)) {
@@ -269,7 +278,7 @@ export default function FarmAICopilot({ selectedCountryCode }) {
 
   return (
     <section className="farm-ai" aria-labelledby="farm-ai-title">
-      <div className="farm-ai__hero" ref={heroRef}>
+      <div className={`farm-ai__hero ${isHeroVisible ? "is-active" : ""}`} ref={heroRef}>
         <img
           className="farm-ai__photo"
           src="/assets/drones/dji-agras-t50.jpg"
@@ -281,8 +290,12 @@ export default function FarmAICopilot({ selectedCountryCode }) {
           <div className="farm-ai__hero-grid">
             <div className="farm-ai__copy">
               <p className="farm-ai__product-line"><ChatMark /> AgriDroneWorld <span>/</span> FARM AI COPILOT</p>
-              <h1 id="farm-ai-title">Intelligence<br />in <em>every acre.</em></h1>
-              <p className="farm-ai__intro">Find the right drone, think through a field mission, and make your next decision with the details in view.</p>
+              <h1 id="farm-ai-title">
+                <span>Intelligence</span>
+                <span>in every</span>
+                <em>acre.</em>
+              </h1>
+              <p className="farm-ai__intro">Ask a question. Explore the aircraft. See your next field decision in a new light.</p>
               <div className="farm-ai__actions">
                 <button ref={triggerRef} type="button" className="farm-ai__primary" onClick={() => setIsOpen(true)} aria-haspopup="dialog" aria-expanded={isOpen}>
                   Talk to Farm AI
@@ -312,18 +325,17 @@ export default function FarmAICopilot({ selectedCountryCode }) {
               <div className="farm-ai__scene-pin" />
               <div className="farm-ai__scene-note">
                 <span>FARM AI COPILOT</span>
-                <strong>Start with the field.<br />Choose with context.</strong>
+                <strong>Find your aircraft.<br />See what fits.</strong>
                 <small>Sample interface · not live telemetry</small>
               </div>
               <div className="farm-ai__scene-scale" aria-hidden="true"><i /><i /><i /></div>
             </div>
           </div>
 
-          <div className="farm-ai__stats" aria-label="Catalog coverage">
-            <div><strong>{countryDrones.length}</strong><span>models listed in {country.name}</span></div>
-            <div><strong>{drones.length}</strong><span>models in the catalog</span></div>
-            <div><strong>Field-first</strong><span>guidance for real work</span></div>
-            <span className="farm-ai__scroll-cue">SCROLL TO EXPLORE <i /></span>
+          <div className="farm-ai__bottom-rail">
+            <span>FIELD INTELLIGENCE / {country.name.toUpperCase()}</span>
+            <a className="farm-ai__scroll-cue" href="#top-drones">SCROLL TO DISCOVER <i /></a>
+            <span>AGRIDRONEWORLD</span>
           </div>
         </div>
       </div>

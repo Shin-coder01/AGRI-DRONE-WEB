@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import BrandLogo from "./BrandLogo";
 import SearchBar from "./SearchBar";
 import { getCountryByCode } from "../data/countries";
+import "./Navbar.css";
 
 const menus = [
   {
@@ -87,6 +88,7 @@ export default function Navbar({ hasSelectedCountry, selectedCountryCode, onOpen
   const searchRef = useRef(null);
   const location = useLocation();
   const selectedCountry = getCountryByCode(selectedCountryCode);
+  const isImmersiveHome = location.pathname === "/";
 
   useEffect(() => {
     setMobileOpen(false);
@@ -118,7 +120,7 @@ export default function Navbar({ hasSelectedCountry, selectedCountryCode, onOpen
     menu.items.some((item) => location.pathname === item.to.split("?")[0]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-200/70 bg-white/88 backdrop-blur-2xl">
+    <header className={isImmersiveHome ? "farm-ai-site-nav" : "sticky top-0 z-50 border-b border-gray-200/70 bg-white/88 backdrop-blur-2xl"}>
       <nav className="mx-auto grid h-16 max-w-[1500px] grid-cols-[auto_1fr_auto] items-center gap-4 px-4 sm:px-6 lg:px-8">
         <BrandLogo compact />
 
@@ -197,18 +199,28 @@ export default function Navbar({ hasSelectedCountry, selectedCountryCode, onOpen
             <span className="hidden xl:inline">{selectedCountry.name}</span>
           </button>
 
-          <Link
-            to="/find-my-drone"
-            onClick={(event) => {
-              if (!hasSelectedCountry) {
-                event.preventDefault();
-                onOpenCountryModal("/find-my-drone");
-              }
-            }}
-            className="ml-1 inline-flex h-10 items-center justify-center rounded-md bg-green-600 px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-green-700"
-          >
-            Find my drone
-          </Link>
+          {isImmersiveHome ? (
+            <button
+              type="button"
+              className="farm-ai-site-nav__cta"
+              onClick={(event) => window.dispatchEvent(new CustomEvent("farm-ai:open", { detail: { trigger: event.currentTarget } }))}
+            >
+              Talk to AI <span aria-hidden="true">↗</span>
+            </button>
+          ) : (
+            <Link
+              to="/find-my-drone"
+              onClick={(event) => {
+                if (!hasSelectedCountry) {
+                  event.preventDefault();
+                  onOpenCountryModal("/find-my-drone");
+                }
+              }}
+              className="ml-1 inline-flex h-10 items-center justify-center rounded-md bg-green-600 px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-green-700"
+            >
+              Find my drone
+            </Link>
+          )}
         </div>
 
         <div className="flex items-center justify-end gap-1 lg:hidden">

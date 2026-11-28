@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap");
+
 .farm-ai {
   --farm-ink: #e7e8d9;
   --farm-muted: #b2b8a4;
@@ -1087,5 +1089,506 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Sidewave-inspired editorial art direction for the Farm AI entry screen. */
+.farm-ai {
+  --farm-lime: #d9f36d;
+}
+
+.farm-ai__hero {
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 74% 44%, rgba(9, 126, 143, 0.26), transparent 38%),
+    linear-gradient(180deg, #075566 0%, #171a1b 54%, #501d25 100%);
+}
+
+.farm-ai__photo {
+  object-position: 60% 52%;
+  opacity: 0.78;
+  filter: saturate(0.84) contrast(1.08) brightness(0.88);
+}
+
+.farm-ai__scrim {
+  background:
+    linear-gradient(180deg, rgba(3, 112, 127, 0.48) 0%, rgba(4, 25, 31, 0.02) 30%, rgba(16, 9, 15, 0.08) 61%, rgba(73, 17, 28, 0.72) 100%),
+    linear-gradient(90deg, rgba(5, 12, 16, 0.92) 0%, rgba(5, 15, 19, 0.7) 37%, rgba(9, 14, 18, 0.12) 74%, rgba(18, 9, 17, 0.28) 100%);
+}
+
+.farm-ai__inner {
+  min-height: 100svh;
+  padding: max(104px, calc(76px + 4vh)) clamp(24px, 6.5vw, 105px) 25px;
+}
+
+.farm-ai__hero-grid {
+  grid-template-columns: minmax(0, 1.02fr) minmax(350px, 0.98fr);
+  gap: clamp(18px, 3vw, 55px);
+}
+
+.farm-ai__copy {
+  max-width: 760px;
+  padding: 16px 0 34px;
+  animation: none;
+}
+
+.farm-ai__product-line {
+  margin-bottom: 24px;
+  color: #f3f0e6;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+
+.farm-ai__mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  box-shadow: 0 0 22px rgba(214, 242, 106, 0.18), inset 0 0 12px rgba(214, 242, 106, 0.12);
+}
+
+.farm-ai__copy h1 {
+  display: grid;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  color: #f5f3eb;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: clamp(70px, 8.4vw, 136px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.79;
+  text-transform: uppercase;
+}
+
+.farm-ai__copy h1 > span,
+.farm-ai__copy h1 > em {
+  display: block;
+  clip-path: inset(0 0 100% 0);
+  animation: farm-ai-title-reveal 950ms cubic-bezier(0.16, 1, 0.3, 1) var(--title-delay, 0s) both;
+}
+
+.farm-ai__copy h1 > span:nth-child(1) { --title-delay: 100ms; }
+.farm-ai__copy h1 > span:nth-child(2) { --title-delay: 230ms; }
+.farm-ai__copy h1 > em {
+  --title-delay: 360ms;
+  color: var(--farm-lime);
+  font-style: normal;
+}
+
+.farm-ai__intro {
+  max-width: 37ch;
+  margin-top: 25px;
+  color: rgba(247, 245, 237, 0.82);
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.75;
+}
+
+.farm-ai__actions {
+  gap: 19px;
+  margin-top: 28px;
+}
+
+.farm-ai__primary,
+.farm-ai__secondary {
+  min-height: 47px;
+  border-radius: 2px;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.farm-ai__primary {
+  gap: 23px;
+  padding-inline: 16px;
+}
+
+.farm-ai__primary:hover {
+  transform: translateY(-2px);
+}
+
+.farm-ai__secondary {
+  min-height: 36px;
+  border: 0;
+  border-bottom: 1px solid rgba(247, 245, 237, 0.46);
+  border-radius: 0;
+  padding: 0 1px;
+  color: #f4f1e7;
+}
+
+.farm-ai__secondary:hover {
+  transform: none;
+  border-color: var(--farm-lime);
+  color: var(--farm-lime);
+}
+
+.farm-ai__prompt-row {
+  gap: 0;
+  margin-top: 27px;
+}
+
+.farm-ai__prompt-row button {
+  min-height: 29px;
+  gap: 7px;
+  border: 0;
+  border-right: 1px solid rgba(247, 245, 237, 0.32);
+  border-radius: 0;
+  padding: 0 11px;
+  background: transparent;
+  color: rgba(247, 245, 237, 0.72);
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 8px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.farm-ai__prompt-row button:first-child { padding-left: 0; }
+.farm-ai__prompt-row button:last-child { border-right: 0; }
+
+.farm-ai__prompt-row button:hover {
+  transform: none;
+  border-color: rgba(247, 245, 237, 0.32);
+  background: transparent;
+  color: var(--farm-lime);
+}
+
+.farm-ai__prompt-row button svg {
+  width: 12px;
+  height: 12px;
+}
+
+.farm-ai__scene {
+  min-height: 400px;
+}
+
+.farm-ai__scene-orbit {
+  border-color: rgba(245, 243, 235, 0.35);
+  animation: farm-ai-orbit-turn 36s linear infinite;
+}
+
+.farm-ai__scene-orbit::before,
+.farm-ai__scene-orbit::after {
+  border-color: rgba(245, 243, 235, 0.2);
+}
+
+.farm-ai__scene-orbit::after {
+  border-color: rgba(217, 243, 109, 0.46);
+}
+
+.farm-ai__contours path {
+  stroke: rgba(230, 239, 204, 0.32);
+}
+
+.farm-ai__flight-path path {
+  stroke-dasharray: 1100;
+  stroke-dashoffset: 1100;
+  animation:
+    farm-ai-path-reveal 2.7s 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    farm-ai-line-flow 38s 3.2s linear infinite;
+}
+
+.farm-ai__flight-path path + path {
+  animation-delay: 760ms, 3.4s;
+}
+
+.farm-ai__scene-label {
+  color: #f5f3eb;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.farm-ai__scene-coordinate {
+  color: rgba(247, 245, 237, 0.78);
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.farm-ai__scene-note {
+  bottom: 8%;
+  left: 3%;
+  gap: 7px;
+  max-width: 300px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.farm-ai__scene-note > span,
+.farm-ai__scene-note small {
+  color: rgba(247, 245, 237, 0.76);
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 8px;
+  letter-spacing: 0.11em;
+}
+
+.farm-ai__scene-note strong {
+  color: #f5f3eb;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.farm-ai__scene-note small {
+  color: rgba(247, 245, 237, 0.58);
+  font-size: 7px;
+}
+
+.farm-ai__scene-scale {
+  right: 4%;
+  bottom: 9%;
+}
+
+.farm-ai__bottom-rail {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 18px;
+  border-top: 1px solid rgba(247, 245, 237, 0.28);
+  padding-top: 14px;
+  color: rgba(247, 245, 237, 0.67);
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.farm-ai__bottom-rail > span:last-child {
+  text-align: right;
+}
+
+.farm-ai__scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #f5f3eb !important;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 8px !important;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+}
+
+.farm-ai__scroll-cue i {
+  position: relative;
+  display: block;
+  width: 21px;
+  height: 21px;
+  border: 1px solid rgba(245, 243, 235, 0.72);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 243, 109, 0.9) 0 1px, transparent 2px);
+  transform: none;
+  animation: farm-ai-orb-pulse 2.4s ease-in-out infinite;
+}
+
+.farm-ai__scroll-cue:hover { color: var(--farm-lime) !important; }
+.farm-ai__scroll-cue:hover i { border-color: var(--farm-lime); }
+
+.farm-ai__hero:not(.is-active) .farm-ai__photo,
+.farm-ai__hero:not(.is-active) .farm-ai__scene-orbit,
+.farm-ai__hero:not(.is-active) .farm-ai__contours path,
+.farm-ai__hero:not(.is-active) .farm-ai__flight-path path,
+.farm-ai__hero:not(.is-active) .farm-ai__scene-pin,
+.farm-ai__hero:not(.is-active) .farm-ai__scroll-cue i {
+  animation-play-state: paused;
+}
+
+.farm-ai__chat {
+  width: min(500px, 100vw);
+  border-left-color: rgba(245, 243, 235, 0.22);
+  background: #111514;
+  transition: transform 720ms cubic-bezier(0.16, 1, 0.3, 1), visibility 720ms;
+}
+
+.farm-ai__chat-brand h2 {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.farm-ai__chat-brand p,
+.farm-ai__thread-note,
+.farm-ai__composer > p {
+  font-family: "DM Mono", ui-monospace, monospace;
+}
+
+@keyframes farm-ai-title-reveal {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(20px); }
+  to { clip-path: inset(0 0 0 0); transform: translateY(0); }
+}
+
+@keyframes farm-ai-orbit-turn {
+  from { transform: translate(-50%, -50%) rotateX(66deg) rotateZ(-20deg); }
+  to { transform: translate(-50%, -50%) rotateX(66deg) rotateZ(340deg); }
+}
+
+@keyframes farm-ai-path-reveal {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes farm-ai-orb-pulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(217, 243, 109, 0); transform: scale(0.94); }
+  50% { box-shadow: 0 0 22px rgba(217, 243, 109, 0.32); transform: scale(1.06); }
+}
+
+@media (max-width: 960px) {
+  .farm-ai__inner {
+    padding-inline: clamp(22px, 4vw, 42px);
+  }
+
+  .farm-ai__copy h1 {
+    font-size: clamp(66px, 8.5vw, 112px);
+  }
+}
+
+@media (max-width: 700px) {
+  .farm-ai__hero {
+    min-height: 100svh;
+  }
+
+  .farm-ai__photo {
+    object-position: 59% 50%;
+    opacity: 0.65;
+  }
+
+  .farm-ai__scrim {
+    background:
+      linear-gradient(180deg, rgba(3, 112, 127, 0.35) 0%, rgba(4, 25, 31, 0.04) 32%, rgba(16, 9, 15, 0.26) 66%, rgba(73, 17, 28, 0.84) 100%),
+      linear-gradient(90deg, rgba(5, 12, 16, 0.74), rgba(5, 15, 19, 0.12));
+  }
+
+  .farm-ai__inner {
+    min-height: 100svh;
+    padding: 90px 20px 18px;
+  }
+
+  .farm-ai__hero-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .farm-ai__copy {
+    padding: 10px 0 0;
+  }
+
+  .farm-ai__product-line {
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 7px;
+    letter-spacing: 0.1em;
+  }
+
+  .farm-ai__product-line .farm-ai__mark {
+    width: 25px;
+    height: 25px;
+  }
+
+  .farm-ai__copy h1 {
+    font-size: clamp(62px, 17.2vw, 86px);
+    line-height: 0.8;
+  }
+
+  .farm-ai__intro {
+    max-width: 36ch;
+    margin-top: 19px;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .farm-ai__actions {
+    gap: 13px;
+    margin-top: 21px;
+  }
+
+  .farm-ai__primary,
+  .farm-ai__secondary {
+    min-height: 43px;
+    font-size: 8px;
+  }
+
+  .farm-ai__prompt-row {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    margin-top: 18px;
+  }
+
+  .farm-ai__prompt-row button {
+    min-height: 27px;
+    padding-inline: 8px;
+    font-size: 7px;
+  }
+
+  .farm-ai__scene {
+    height: 250px;
+    min-height: 0;
+    margin-top: 0;
+  }
+
+  .farm-ai__scene-orbit { width: min(78vw, 350px); }
+  .farm-ai__contours { width: min(100vw, 450px); height: 310px; }
+  .farm-ai__scene-label { top: 8%; left: 2%; font-size: 6px; }
+  .farm-ai__scene-coordinate { top: 8%; right: 1%; font-size: 6px; }
+  .farm-ai__scene-note { bottom: 6%; left: 2%; gap: 5px; max-width: 205px; }
+  .farm-ai__scene-note > span { font-size: 6px; }
+  .farm-ai__scene-note strong { font-size: 24px; }
+  .farm-ai__scene-note small { font-size: 6px; }
+  .farm-ai__scene-scale { right: 3%; bottom: 8%; }
+
+  .farm-ai__bottom-rail {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding-top: 10px;
+    font-size: 6px;
+  }
+
+  .farm-ai__bottom-rail > span:last-child { display: none; }
+  .farm-ai__scroll-cue { gap: 7px; font-size: 6px !important; }
+  .farm-ai__scroll-cue i { width: 17px; height: 17px; }
+
+  .farm-ai__launcher {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    min-height: 44px;
+    gap: 8px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+
+  .farm-ai__chat { width: 100vw; border-left: 0; }
+  .farm-ai__chat-head { min-height: 72px; padding: 0 17px; }
+  .farm-ai__messages { padding: 20px 17px; }
+  .farm-ai__message-content { font-size: 11px; }
+  .farm-ai__composer { padding: 12px 14px max(14px, env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 380px) {
+  .farm-ai__inner { padding-right: 16px; padding-left: 16px; }
+  .farm-ai__copy h1 { font-size: 61px; }
+  .farm-ai__prompt-row button { padding-inline: 6px; font-size: 6px; }
+  .farm-ai__actions { align-items: stretch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .farm-ai__hero *,
+  .farm-ai__hero *::before,
+  .farm-ai__hero *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .farm-ai__copy h1 > span,
+  .farm-ai__copy h1 > em {
+    clip-path: none;
   }
 }

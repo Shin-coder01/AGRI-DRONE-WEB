@@ -1,0 +1,162 @@
+.farm-ai-site-nav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 60;
+  border: 0;
+  background: linear-gradient(180deg, rgba(4, 16, 22, 0.55), rgba(4, 16, 22, 0));
+  color: #f4f2e9;
+}
+
+.farm-ai-site-nav > nav {
+  width: 100%;
+  max-width: 1700px;
+  height: 76px;
+  padding-inline: clamp(22px, 5vw, 78px);
+}
+
+.farm-ai-site-nav a[aria-label="AgriDroneWorld home"] {
+  color: #f7f5ed;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.farm-ai-site-nav a[aria-label="AgriDroneWorld home"] > span:first-child {
+  border: 1px solid rgba(244, 242, 233, 0.52);
+  border-radius: 50%;
+  background: rgba(8, 22, 24, 0.18);
+  box-shadow: none;
+}
+
+.farm-ai-site-nav a[aria-label="AgriDroneWorld home"] .text-green-700 {
+  color: #d6f26a !important;
+}
+
+.farm-ai-site-nav > nav > div:nth-child(2) {
+  height: 100%;
+}
+
+.farm-ai-site-nav > nav > div:nth-child(2) > div {
+  height: 100%;
+}
+
+.farm-ai-site-nav > nav > div:nth-child(2) button {
+  height: 100%;
+  border-color: transparent;
+  color: rgba(247, 245, 237, 0.76) !important;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.farm-ai-site-nav > nav > div:nth-child(2) button:hover,
+.farm-ai-site-nav > nav > div:nth-child(2) button.border-gray-950 {
+  border-color: #d6f26a !important;
+  color: #f7f5ed !important;
+}
+
+.farm-ai-site-nav > nav > div:nth-child(2) button svg {
+  color: #d6f26a;
+}
+
+.farm-ai-site-nav > nav > div:nth-child(2) > div > div {
+  border-color: rgba(244, 242, 233, 0.16);
+  background: rgba(13, 23, 23, 0.94);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(18px);
+}
+
+.farm-ai-site-nav > nav > div:nth-child(2) > div > div a {
+  color: rgba(247, 245, 237, 0.76);
+}
+
+.farm-ai-site-nav > nav > div:nth-child(2) > div > div a:hover,
+.farm-ai-site-nav > nav > div:nth-child(2) > div > div a.bg-gray-100 {
+  background: rgba(214, 242, 106, 0.1);
+  color: #f7f5ed;
+}
+
+.farm-ai-site-nav > nav > div:nth-child(3) > button,
+.farm-ai-site-nav > nav > div:nth-child(3) > div > button {
+  color: rgba(247, 245, 237, 0.82) !important;
+}
+
+.farm-ai-site-nav > nav > div:nth-child(3) > button:hover,
+.farm-ai-site-nav > nav > div:nth-child(3) > div > button:hover {
+  background: rgba(244, 242, 233, 0.08);
+  color: #fff !important;
+}
+
+.farm-ai-site-nav__cta {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid rgba(214, 242, 106, 0.72);
+  border-radius: 2px;
+  padding: 0 15px;
+  background: rgba(16, 26, 21, 0.24);
+  color: #e3f39a;
+  cursor: pointer;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+.farm-ai-site-nav__cta:hover {
+  transform: translateY(-2px);
+  background: #d6f26a;
+  color: #11160e;
+}
+
+.farm-ai-site-nav > div {
+  border-color: rgba(244, 242, 233, 0.14);
+  background: rgba(13, 23, 23, 0.97);
+  backdrop-filter: blur(18px);
+}
+
+.farm-ai-site-nav > div section {
+  border-color: rgba(244, 242, 233, 0.12);
+}
+
+.farm-ai-site-nav > div section > p {
+  color: #d6f26a;
+}
+
+.farm-ai-site-nav > div section a {
+  color: rgba(247, 245, 237, 0.78);
+}
+
+.farm-ai-site-nav > div section a:hover {
+  background: rgba(244, 242, 233, 0.08);
+  color: #fff;
+}
+
+.farm-ai-site-nav > div > div > a {
+  border: 1px solid rgba(214, 242, 106, 0.64);
+  background: transparent;
+  color: #e3f39a;
+}
+
+@media (max-width: 1023px) {
+  .farm-ai-site-nav > nav {
+    height: 66px;
+    padding-inline: 19px;
+  }
+
+  .farm-ai-site-nav > nav > div:nth-child(4) button {
+    color: #f4f2e9 !important;
+  }
+
+  .farm-ai-site-nav > nav > div:nth-child(4) button:hover {
+    background: rgba(244, 242, 233, 0.09);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .farm-ai-site-nav__cta {
+    transition: none;
+  }
+}

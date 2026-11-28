@@ -4,6 +4,7 @@ import DroneProductImage from "../components/DroneProductImage";
 import { getCountryByCode } from "../data/countries";
 import { drones } from "../data/drones";
 import { LAST_UPDATED_LABEL } from "../utils/seo";
+import FarmAICopilot from "../components/FarmAICopilot";
 
 const features = [
   ["Honest reviews", "Real specs, real prices, no sponsored bias"],
@@ -70,41 +71,7 @@ export default function Home({ selectedCountryCode }) {
 
   return (
     <>
-<section className="relative min-h-screen overflow-hidden">
-        <img
-          src="/assets/drones/dji-agras-t50.jpg"
-          alt="DJI Agras T50 agriculture drone"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-black/30" />
-        <div className="relative flex min-h-screen flex-col items-center justify-center px-4 py-12 pb-32 text-center sm:px-6 sm:py-16 lg:px-8">
-          <h1 className="text-white text-5xl font-bold max-w-5xl leading-tight">
-            Choose the drone that fits the farm.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/80">
-            A premium comparison experience for agricultural drones in {country.name}. Specs, compliance, price signals, and use cases in one place.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#top-drones" className="btn-primary px-6">Explore drones</a>
-            <Link to="/subsidies" className="btn-secondary px-6">Check subsidies</Link>
-          </div>
-        </div>
-        <div className="absolute bottom-0 left-0 right-0 bg-black/40 backdrop-blur-sm border-t border-white/10">
-          <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 divide-x divide-white/10">
-          {[
-            ['50+', 'Drones reviewed'],
-            ['5', 'Countries covered'],
-            ['10K+', 'Farmers helped'],
-            ['Free', 'Always free'],
-          ].map(([value, label]) => (
-            <div key={label} className="py-5 px-6 text-center">
-              <p className="text-2xl font-bold text-white">{value}</p>
-              <p className="text-xs text-white/60 mt-1">{label}</p>
-            </div>
-          ))} 
-          </div> 
-        </div> 
-      </section> 
+      <FarmAICopilot selectedCountryCode={selectedCountryCode} />
 
       <section className="premium-band text-white">
         <div className="page-container grid gap-10 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">

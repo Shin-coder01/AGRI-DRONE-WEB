@@ -1,6 +1,6 @@
 export default function NewsletterSection() {
   return (
-    <section className="premium-band text-white">
+    <section id="newsletter" className="premium-band text-white">
       <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 lg:px-8">
         <p className="text-xs font-semibold uppercase tracking-widest text-green-300">Market alerts</p>
         <h2 className="mt-2 text-3xl font-semibold leading-tight sm:text-4xl">Get drone deals and subsidy alerts</h2>

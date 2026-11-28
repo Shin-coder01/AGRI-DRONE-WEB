@@ -1,15 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { getCountryByCode } from "../data/countries";
 import { drones } from "../data/drones";
 import "./FarmAICopilot.css";
-
-const suggestedPrompts = [
-  { label: "Find my drone", prompt: "Help me find the right drone for my farm" },
-  { label: "Plan a mission", prompt: "Help me plan an agriculture drone mission" },
-  { label: "Compare models", prompt: "Help me compare agriculture drone models" },
-];
 
 function makeReply(message, countryName) {
   const query = message.toLowerCase();
@@ -50,19 +43,8 @@ function makeReply(message, countryName) {
   };
 }
 
-function ChatMark() {
-  return (
-    <span className="farm-ai__mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none">
-        <path d="M5 17.5c4.1-.4 8.3-3.5 10.2-8.6M8.2 7.1c3.7-.6 6.2.3 7.2 2.4 1.4 2.8-.2 6.2-3.2 8.5M5.6 12c1.4-2.3 3.3-3.8 5.7-4.6M16.7 6.1l1.1-2.2M18.2 11l2.4-.2" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
-      </svg>
-    </span>
-  );
-}
-
 export default function FarmAICopilot({ selectedCountryCode }) {
   const country = getCountryByCode(selectedCountryCode);
-  const [isOpen, setIsOpen] = useState(false);
   const [isHeroVisible, setIsHeroVisible] = useState(true);
   const [draft, setDraft] = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -70,26 +52,27 @@ export default function FarmAICopilot({ selectedCountryCode }) {
     {
       id: "welcome",
       role: "assistant",
-      text: "I’m Farm AI Copilot. I can help you find a drone, compare models, or shape a mission brief. What are you working on?",
+      text: "Hello. I am your Farm AI assistant. Ask me about drones, comparisons, or field missions.",
     },
   ]);
-  const triggerRef = useRef(null);
   const heroRef = useRef(null);
   const inputRef = useRef(null);
-  const panelRef = useRef(null);
   const messageListRef = useRef(null);
   const replyTimerRef = useRef(null);
 
   useEffect(() => () => window.clearTimeout(replyTimerRef.current), []);
 
   useEffect(() => {
-    const openFromNavigation = (event) => {
-      triggerRef.current = event.detail?.trigger || null;
-      setIsOpen(true);
+    const focusFieldAssistant = () => {
+      const input = inputRef.current;
+      if (!input) return;
+      const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      input.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      window.setTimeout(() => input.focus(), reduceMotion ? 0 : 280);
     };
 
-    window.addEventListener("farm-ai:open", openFromNavigation);
-    return () => window.removeEventListener("farm-ai:open", openFromNavigation);
+    window.addEventListener("farm-ai:open", focusFieldAssistant);
+    return () => window.removeEventListener("farm-ai:open", focusFieldAssistant);
   }, []);
 
   useEffect(() => {
@@ -105,44 +88,6 @@ export default function FarmAICopilot({ selectedCountryCode }) {
     observer.observe(heroRef.current);
     return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-    if (!isOpen) return undefined;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 380);
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        setIsOpen(false);
-        window.setTimeout(() => triggerRef.current?.focus(), 60);
-        return;
-      }
-
-      if (event.key !== "Tab" || !panelRef.current) return;
-      const focusable = panelRef.current.querySelectorAll(
-        'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      );
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first?.focus();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.clearTimeout(focusTimer);
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isOpen]);
 
   useEffect(() => {
     if (messageListRef.current) {
@@ -164,102 +109,66 @@ export default function FarmAICopilot({ selectedCountryCode }) {
     }, 520);
   };
 
-  const closeChat = () => {
-    setIsOpen(false);
-    window.setTimeout(() => triggerRef.current?.focus(), 60);
-  };
-
   const chat = (
-    <>
-      <button
-        type="button"
-        className={`farm-ai__veil ${isOpen ? "is-open" : ""}`}
-        aria-label="Close Farm AI Copilot"
-        aria-hidden={!isOpen}
-        tabIndex={isOpen ? 0 : -1}
-        onClick={closeChat}
-      />
-      <aside
-        ref={panelRef}
-        className={`farm-ai__chat ${isOpen ? "is-open" : ""}`}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="farm-ai-chat-title"
-        aria-hidden={!isOpen}
-        inert={!isOpen}
+    <aside className="farm-ai__inline-chat" aria-label={"Farm AI conversation for " + country.name}>
+      <div className="farm-ai__messages" ref={messageListRef} aria-live="polite" aria-relevant="additions text">
+        {messages.map((message) => (
+          <div
+            key={message.id}
+            className={"farm-ai__message farm-ai__message--" + message.role}
+          >
+            <div className="farm-ai__message-content">
+              <p>{message.text}</p>
+              {message.links?.length > 0 && (
+                <div className="farm-ai__reply-links">
+                  {message.links.map((link) => (
+                    <Link key={link.to} to={link.to}>
+                      {link.label}
+                      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h10m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+        {isTyping && (
+          <div className="farm-ai__message farm-ai__message--assistant" role="status" aria-label="Farm AI is preparing a sample reply">
+            <div className="farm-ai__typing"><i /><i /><i /></div>
+          </div>
+        )}
+      </div>
+
+      <form
+        className="farm-ai__composer"
+        onSubmit={(event) => { event.preventDefault(); sendMessage(draft); }}
       >
-        <header className="farm-ai__chat-head">
-          <div className="farm-ai__chat-brand">
-            <ChatMark />
-            <div>
-              <h2 id="farm-ai-chat-title">Ask anything</h2>
-              <p><span className="farm-ai__online-dot" /> Sample mode · {country.name}</p>
-            </div>
-          </div>
-          <button type="button" className="farm-ai__close" aria-label="Close Farm AI Copilot" onClick={closeChat}>
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+        <label className="farm-ai__sr-only" htmlFor="farm-ai-message">Message Farm AI Copilot</label>
+        <textarea
+          ref={inputRef}
+          id="farm-ai-message"
+          rows={3}
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && !event.shiftKey) {
+              event.preventDefault();
+              sendMessage(draft);
+            }
+          }}
+          placeholder="Tell me about your field..."
+          autoComplete="off"
+        />
+        <div className="farm-ai__composer-meta">
+          <span>PRESS ENTER OR SEND</span>
+          <button type="submit" disabled={!draft.trim() || isTyping}>
+            SEND
           </button>
-        </header>
-
-        <div className="farm-ai__messages" ref={messageListRef} aria-live="polite" aria-relevant="additions text">
-          <p className="farm-ai__thread-note">FIELD DESK <span>·</span> DEMO CONVERSATION</p>
-          {messages.map((message) => (
-            <div key={message.id} className={`farm-ai__message farm-ai__message--${message.role}`}>
-              {message.role === "assistant" && <ChatMark />}
-              <div className="farm-ai__message-content">
-                <p>{message.text}</p>
-                {message.links?.length > 0 && (
-                  <div className="farm-ai__reply-links">
-                    {message.links.map((link) => (
-                      <Link key={link.to} to={link.to} onClick={() => setIsOpen(false)}>
-                        {link.label}
-                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h10m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
-          {messages.length === 1 && !isTyping && (
-            <div className="farm-ai__suggestions" aria-label="Suggested questions">
-              {suggestedPrompts.map((item) => (
-                <button key={item.label} type="button" onClick={() => sendMessage(item.prompt)}>
-                  {item.label}
-                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h10m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                </button>
-              ))}
-            </div>
-          )}
-          {isTyping && (
-            <div className="farm-ai__message farm-ai__message--assistant" role="status" aria-label="Farm AI is preparing a sample reply">
-              <ChatMark />
-              <div className="farm-ai__typing"><i /><i /><i /></div>
-            </div>
-          )}
         </div>
-
-        <form className="farm-ai__composer" onSubmit={(event) => { event.preventDefault(); sendMessage(draft); }}>
-          <label className="farm-ai__sr-only" htmlFor="farm-ai-message">Message Farm AI Copilot</label>
-          <div className="farm-ai__input-wrap">
-            <input
-              ref={inputRef}
-              id="farm-ai-message"
-              value={draft}
-              onChange={(event) => setDraft(event.target.value)}
-              placeholder="Ask about your farm or a drone…"
-              autoComplete="off"
-            />
-            <button type="submit" aria-label="Send message" disabled={!draft.trim() || isTyping}>
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </button>
-          </div>
-          <p>Sample replies only. No farm data or live AI is connected.</p>
-        </form>
-      </aside>
-    </>
+        <p>Sample replies only. No farm data or live AI is connected.</p>
+      </form>
+    </aside>
   );
-
   return (
     <section className="farm-ai" aria-labelledby="farm-ai-title">
       <div className={`farm-ai__hero ${isHeroVisible ? "is-active" : ""}`} ref={heroRef}>
@@ -273,42 +182,42 @@ export default function FarmAICopilot({ selectedCountryCode }) {
         <div className="farm-ai__inner">
           <div className="farm-ai__hero-grid">
             <div className="farm-ai__copy">
-              <p className="farm-ai__product-line"><ChatMark /> AGRIDRONEWORLD <span>/</span> FIELD AI</p>
+              <p className="farm-ai__product-line">AGRIDRONEWORLD <span>/</span> FIELD AI</p>
               <h1 id="farm-ai-title">
                 <span>Intelligence</span>
-                <span>in every</span>
-                <em>acre.</em>
+                <em>in the field</em>
               </h1>
-              <p className="farm-ai__intro">FIELD KNOWLEDGE. CLEARER DECISIONS.</p>
-              <div className="farm-ai__actions">
-                <button ref={triggerRef} type="button" className="farm-ai__primary" onClick={() => setIsOpen(true)} aria-haspopup="dialog" aria-expanded={isOpen}>
-                  Talk to Farm AI
-                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h10m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                </button>
-                <Link className="farm-ai__secondary" to="/find-my-drone">Find my drone</Link>
-              </div>
+              <p className="farm-ai__intro">FIELD KNOWLEDGE / CLEARER DECISIONS</p>
             </div>
 
           </div>
 
-          <div className="farm-ai__bottom-rail">
-            <span>FIELD INTELLIGENCE / {country.name.toUpperCase()}</span>
-            <a className="farm-ai__scroll-cue" href="#top-drones">SCROLL TO DISCOVER <i /></a>
-            <span>AGRIDRONEWORLD</span>
+          <nav className="farm-ai__section-index" aria-label="Homepage sections">
+            <p>ABOUT</p>
+            <small>THE CORE OF FIELD INTELLIGENCE AND PERSPECTIVE.</small>
+            <a href="#top-drones">INTRO</a>
+            <a href="#market-notes">VISION</a>
+            <a href="#newsletter">ESSENCE</a>
+          </nav>
+          {chat}
+          <div className="farm-ai__reach-row">
+            <Link to="/find-my-drone">FIND MY DRONE</Link>
+            <a className="farm-ai__scroll-cue" href="#top-drones" aria-label="Scroll to drone picks"><i /></a>
           </div>
-          <div className="farm-ai__folio" aria-hidden="true"><span /> FIELD NOTES</div>
+          <div className="farm-ai__folio" aria-hidden="true"><span /> PORTFOLIO</div>
         </div>
       </div>
-      {createPortal(chat, document.body)}
       <button
         type="button"
-        className={`farm-ai__launcher ${isOpen || isHeroVisible ? "is-hidden" : ""}`}
-        onClick={(event) => { triggerRef.current = event.currentTarget; setIsOpen(true); }}
-        aria-haspopup="dialog"
-        aria-expanded={isOpen}
-        aria-hidden={isOpen || isHeroVisible}
-        aria-label="Open Farm AI Copilot"
-        tabIndex={isOpen || isHeroVisible ? -1 : 0}
+        className={`farm-ai__launcher ${isHeroVisible ? "is-hidden" : ""}`}
+        onClick={() => {
+          const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+          inputRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+          inputRef.current?.focus();
+        }}
+        aria-hidden={isHeroVisible}
+        aria-label="Go to Farm AI chat"
+        tabIndex={isHeroVisible ? -1 : 0}
       >
         <span className="farm-ai__launcher-dot" />
         <span>Talk to Farm AI</span>

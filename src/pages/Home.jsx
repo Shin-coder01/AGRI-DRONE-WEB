@@ -73,7 +73,7 @@ export default function Home({ selectedCountryCode }) {
     <>
       <FarmAICopilot selectedCountryCode={selectedCountryCode} />
 
-      <section className="premium-band text-white">
+      <section id="about-agriculture" className="premium-band text-white">
         <div className="page-container grid gap-10 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-green-300">Flagship capability</p>
@@ -201,7 +201,7 @@ export default function Home({ selectedCountryCode }) {
         </div>
       </section>
 
-      <section className="page-band">
+      <section id="market-notes" className="page-band">
         <div className="page-container py-14">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>

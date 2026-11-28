@@ -160,3 +160,213 @@
     transition: none;
   }
 }
+
+/* Sidewave's compact menu opens into a full-screen navigation layer. */
+.farm-ai-site-nav > nav {
+  position: relative;
+  z-index: 2;
+  grid-template-columns: 1fr auto;
+}
+
+.farm-ai-site-nav > nav > div:nth-child(2),
+.farm-ai-site-nav > nav > div:nth-child(3) {
+  display: none !important;
+}
+
+.farm-ai-site-nav > nav > div:nth-child(4).farm-ai-site-nav__compact-controls {
+  display: flex !important;
+  grid-column: 2;
+}
+
+.farm-ai-site-nav__compact-controls > :not(:last-child) { display: none !important; }
+
+.farm-ai-site-nav__menu-trigger {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  min-width: 76px;
+  min-height: 42px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  border: 0;
+  padding: 0 1px;
+  background: transparent;
+  color: #f7f5ed;
+  cursor: pointer;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+
+.farm-ai-site-nav__menu-trigger::before { content: "MENU"; }
+.farm-ai-site-nav__menu-trigger::after { content: "•"; color: #d6f26a; font-size: 15px; }
+.farm-ai-site-nav__menu-trigger[aria-expanded="true"]::before { content: "CLOSE"; }
+.farm-ai-site-nav__menu-trigger[aria-expanded="true"]::after { color: #f7f5ed; }
+.farm-ai-site-nav__menu-trigger svg { display: none; }
+
+.farm-ai-site-nav__menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: block !important;
+  width: 100%;
+  max-width: none !important;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none !important;
+  overflow: auto;
+  border: 0;
+  padding: 0;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(5, 117, 136, 0.2), transparent 50%),
+    linear-gradient(180deg, #092b32 0%, #101416 58%, #391821 100%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), opacity 180ms ease-out, visibility 200ms;
+  visibility: hidden;
+}
+
+.farm-ai-site-nav__menu.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.farm-ai-site-nav__menu > div {
+  display: flex;
+  width: min(100%, 1460px);
+  min-height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 auto;
+  padding: 112px clamp(24px, 7vw, 112px) 40px;
+}
+
+.farm-ai-site-nav__menu > div > div.grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 52px);
+}
+
+.farm-ai-site-nav__menu section {
+  border-color: rgba(247, 245, 237, 0.18) !important;
+}
+
+.farm-ai-site-nav__menu section > p {
+  padding: 0 0 12px;
+  color: rgba(247, 245, 237, 0.56) !important;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 8px;
+  letter-spacing: 0.16em;
+}
+
+.farm-ai-site-nav__menu section a {
+  border-radius: 0;
+  padding: 7px 0;
+  color: #f7f5ed !important;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: clamp(19px, 2vw, 28px);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.farm-ai-site-nav__menu section a:hover,
+.farm-ai-site-nav__menu section a.bg-gray-950 {
+  background: transparent !important;
+  color: #d6f26a !important;
+}
+
+.farm-ai-site-nav__menu > div > a {
+  width: fit-content;
+  min-height: 38px;
+  margin-top: 28px;
+  border: 0;
+  border-bottom: 1px solid rgba(247, 245, 237, 0.65);
+  border-radius: 0;
+  padding: 0 2px;
+  background: transparent !important;
+  color: #f7f5ed !important;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.farm-ai-site-nav__menu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(247, 245, 237, 0.18);
+}
+
+.farm-ai-site-nav__menu-actions > button {
+  min-height: 38px;
+  border: 0;
+  border-bottom: 1px solid rgba(247, 245, 237, 0.48);
+  padding: 0 2px;
+  background: transparent;
+  color: #f7f5ed;
+  cursor: pointer;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 8px;
+  letter-spacing: 0.11em;
+}
+
+.farm-ai-site-nav__menu-actions > button:hover { border-color: #d6f26a; color: #d6f26a; }
+.farm-ai-site-nav__menu-actions > button span { margin-left: 8px; }
+.farm-ai-site-nav__menu-actions > div { width: min(360px, 100%); }
+
+.farm-ai-site-nav__menu-actions input {
+  border-color: rgba(247, 245, 237, 0.35) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #f7f5ed !important;
+}
+
+.farm-ai-site-nav__menu-actions input::placeholder { color: rgba(247, 245, 237, 0.6) !important; }
+
+@media (max-width: 700px) {
+  .farm-ai-site-nav > nav { height: 66px; padding-inline: 19px; }
+  .farm-ai-site-nav__menu > div { justify-content: flex-start; padding: 100px 22px 30px; }
+  .farm-ai-site-nav__menu > div > div.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }
+  .farm-ai-site-nav__menu section a { font-size: 21px; }
+  .farm-ai-site-nav__menu-actions { align-items: flex-start; gap: 10px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .farm-ai-site-nav__menu { transition-duration: 120ms; transform: none; }
+}
+
+.farm-ai-site-nav > div.farm-ai-site-nav__menu {
+  border: 0;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(5, 117, 136, 0.2), transparent 50%),
+    linear-gradient(180deg, #092b32 0%, #101416 58%, #391821 100%);
+  backdrop-filter: none;
+}
+
+.farm-ai-site-nav > div.farm-ai-site-nav__menu section > p {
+  color: rgba(247, 245, 237, 0.56) !important;
+}
+
+.farm-ai-site-nav > div.farm-ai-site-nav__menu section a {
+  color: #f7f5ed !important;
+}
+
+.farm-ai-site-nav > div.farm-ai-site-nav__menu section a:hover,
+.farm-ai-site-nav > div.farm-ai-site-nav__menu section a.bg-gray-950 {
+  background: transparent !important;
+  color: #d6f26a !important;
+}
+
+.farm-ai-site-nav > div.farm-ai-site-nav__menu > div > a {
+  border: 0;
+  border-bottom: 1px solid rgba(247, 245, 237, 0.65);
+  background: transparent !important;
+  color: #f7f5ed !important;
+}

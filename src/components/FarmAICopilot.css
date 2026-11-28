@@ -1592,3 +1592,378 @@
     clip-path: none;
   }
 }
+
+/* Reference-led composition: full-bleed scene, centered statement, spare rails. */
+.farm-ai__hero {
+  min-height: 100svh;
+  background:
+    linear-gradient(180deg, #087987 0%, #101a1d 48%, #641a29 100%);
+}
+
+.farm-ai__photo {
+  object-position: 60% 47%;
+  opacity: 0.76;
+  filter: saturate(1.18) contrast(1.08) brightness(0.78);
+}
+
+.farm-ai__scrim {
+  background:
+    radial-gradient(ellipse at center, rgba(8, 10, 12, 0.12) 0%, rgba(8, 10, 12, 0.28) 43%, rgba(8, 10, 12, 0.02) 78%),
+    linear-gradient(180deg, rgba(0, 131, 147, 0.36) 0%, rgba(4, 23, 29, 0.08) 27%, rgba(15, 10, 15, 0.16) 62%, rgba(103, 18, 37, 0.78) 100%);
+}
+
+.farm-ai__inner {
+  position: relative;
+  min-height: 100svh;
+  max-width: none;
+  padding: max(94px, 12vh) clamp(24px, 7vw, 112px) 26px;
+}
+
+.farm-ai__hero-grid {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+}
+
+.farm-ai__copy {
+  display: flex;
+  max-width: 1180px;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0 36px;
+  text-align: center;
+}
+
+.farm-ai__product-line {
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.farm-ai__mark {
+  width: 25px;
+  height: 25px;
+}
+
+.farm-ai__copy h1 {
+  display: grid;
+  width: auto;
+  max-width: 100%;
+  justify-items: center;
+  font-size: clamp(72px, 12.8vw, 190px);
+  letter-spacing: -0.045em;
+  line-height: 0.76;
+}
+
+.farm-ai__copy h1 > span,
+.farm-ai__copy h1 > em {
+  white-space: nowrap;
+}
+
+.farm-ai__copy h1 > em {
+  color: #f5f3eb;
+}
+
+.farm-ai__intro {
+  max-width: none;
+  margin: 25px 0 0;
+  color: rgba(247, 245, 237, 0.82);
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  line-height: 1.7;
+}
+
+.farm-ai__actions {
+  justify-content: center;
+  gap: clamp(24px, 4vw, 54px);
+  margin-top: 29px;
+}
+
+.farm-ai__primary,
+.farm-ai__secondary {
+  min-height: 40px;
+  border: 0;
+  border-radius: 0;
+  padding: 0 2px;
+  background: transparent;
+  color: #f5f3eb;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.farm-ai__primary {
+  gap: 13px;
+  border-bottom: 1px solid rgba(247, 245, 237, 0.74);
+}
+
+.farm-ai__primary svg { color: #fff; }
+.farm-ai__primary:hover { transform: none; background: transparent; color: #fff; }
+.farm-ai__secondary { border-bottom: 1px solid rgba(247, 245, 237, 0.42); }
+.farm-ai__secondary:hover { transform: none; border-color: #fff; color: #fff; }
+.farm-ai__prompt-row,
+.farm-ai__scene { display: none; }
+
+.farm-ai__folio {
+  position: absolute;
+  top: 50%;
+  right: clamp(22px, 4.6vw, 74px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(247, 245, 237, 0.9);
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%);
+}
+
+.farm-ai__folio span {
+  width: 1px;
+  height: 108px;
+  background: rgba(247, 245, 237, 0.56);
+}
+
+.farm-ai__bottom-rail {
+  grid-template-columns: 1fr auto 1fr;
+  border: 0;
+  padding-top: 0;
+}
+
+.farm-ai__scroll-cue {
+  gap: 13px;
+}
+
+.farm-ai__scroll-cue i {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(247, 245, 237, 0.72);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 245, 237, 0.95) 0 1px, rgba(14, 17, 18, 0.5) 2px, transparent 68%);
+  box-shadow: 0 0 18px rgba(247, 245, 237, 0.16), inset 0 0 10px rgba(247, 245, 237, 0.2);
+  animation: farm-ai-orb-pulse 2.8s ease-in-out infinite;
+}
+
+.farm-ai__scroll-cue:hover { color: #fff !important; }
+.farm-ai__hero:not(.is-active) .farm-ai__scroll-cue i { animation-play-state: paused; }
+
+/* Sidewave-like open state: a full-screen conversation with restrained controls. */
+.farm-ai__veil {
+  background: rgba(5, 8, 10, 0.78);
+  backdrop-filter: blur(0);
+  transition: opacity 220ms ease-out, backdrop-filter 220ms ease-out, visibility 220ms;
+}
+
+.farm-ai__veil.is-open { backdrop-filter: blur(4px); }
+
+.farm-ai__chat {
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  border: 0;
+  background:
+    radial-gradient(ellipse at 52% 38%, rgba(4, 111, 129, 0.28), transparent 42%),
+    linear-gradient(180deg, #092d34 0%, #101416 58%, #36171f 100%);
+  box-shadow: none;
+  opacity: 0;
+  transform: translateY(12px) scale(0.99);
+  transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1), opacity 240ms ease-out, visibility 320ms;
+}
+
+.farm-ai__chat::before {
+  background: radial-gradient(ellipse at 50% 40%, rgba(2, 120, 143, 0.16), transparent 56%);
+}
+
+.farm-ai__chat.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.farm-ai__chat-head {
+  width: min(100%, 1600px);
+  min-height: 86px;
+  margin: 0 auto;
+  border: 0;
+  padding: 0 clamp(24px, 5.5vw, 88px);
+}
+
+.farm-ai__chat-brand { gap: 13px; }
+.farm-ai__chat-brand h2 {
+  color: #f5f3eb;
+  font-size: 22px;
+  letter-spacing: 0.015em;
+}
+
+.farm-ai__chat-brand p,
+.farm-ai__thread-note,
+.farm-ai__composer > p {
+  color: rgba(247, 245, 237, 0.62);
+  font-family: "DM Mono", ui-monospace, monospace;
+}
+
+.farm-ai__online-dot { background: #d7f36f; box-shadow: 0 0 12px rgba(215, 243, 111, 0.7); }
+
+.farm-ai__close {
+  width: 42px;
+  height: 42px;
+  border-color: rgba(247, 245, 237, 0.42);
+  color: #f5f3eb;
+}
+
+.farm-ai__close:hover { transform: none; border-color: #fff; color: #fff; }
+
+.farm-ai__messages {
+  width: min(860px, 100%);
+  margin: 0 auto;
+  padding: clamp(54px, 11vh, 132px) clamp(22px, 5vw, 72px) 36px;
+  scrollbar-color: rgba(247, 245, 237, 0.3) transparent;
+}
+
+.farm-ai__messages::-webkit-scrollbar-thumb { background: rgba(247, 245, 237, 0.3); }
+.farm-ai__thread-note { margin-bottom: 34px; font-size: 8px; }
+.farm-ai__thread-note span { color: rgba(247, 245, 237, 0.6); }
+
+.farm-ai__message {
+  gap: 14px;
+  margin-bottom: 24px;
+  animation: farm-ai-message-in 180ms ease-out both;
+}
+
+.farm-ai__message > .farm-ai__mark {
+  width: 29px;
+  height: 29px;
+  border: 1px solid rgba(247, 245, 237, 0.46);
+  background: transparent;
+  box-shadow: 0 0 20px rgba(0, 139, 156, 0.35);
+}
+
+.farm-ai__message-content {
+  max-width: 680px;
+  color: rgba(247, 245, 237, 0.9);
+  font-size: clamp(13px, 1.2vw, 16px);
+  line-height: 1.8;
+}
+
+.farm-ai__message--user .farm-ai__message-content {
+  max-width: 82%;
+  border: 0;
+  border-right: 1px solid rgba(247, 245, 237, 0.55);
+  border-radius: 0;
+  padding: 3px 14px 3px 0;
+  background: transparent;
+  color: #fff;
+}
+
+.farm-ai__reply-links { gap: 0; margin-top: 20px; }
+.farm-ai__reply-links a {
+  min-height: 42px;
+  border: 0;
+  border-bottom: 1px solid rgba(247, 245, 237, 0.26);
+  padding: 0 2px;
+  color: #f5f3eb;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.farm-ai__reply-links a:hover { border-color: #fff; background: transparent; color: #fff; }
+.farm-ai__reply-links svg { color: #fff; }
+
+.farm-ai__suggestions {
+  gap: 0;
+  margin: 28px 0 32px 43px;
+}
+
+.farm-ai__suggestions button {
+  min-height: 44px;
+  border: 0;
+  border-bottom: 1px solid rgba(247, 245, 237, 0.22);
+  border-radius: 0;
+  padding: 0 2px;
+  background: transparent;
+  color: rgba(247, 245, 237, 0.78);
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.farm-ai__suggestions button:hover { border-color: #fff; background: transparent; color: #fff; }
+.farm-ai__suggestions button svg { color: #fff; }
+.farm-ai__typing i { background: #f5f3eb; }
+
+.farm-ai__composer {
+  width: min(860px, 100%);
+  margin: 0 auto;
+  border: 0;
+  padding: 0 clamp(22px, 5vw, 72px) max(24px, env(safe-area-inset-bottom));
+}
+
+.farm-ai__input-wrap {
+  min-height: 64px;
+  border: 0;
+  border-bottom: 1px solid rgba(247, 245, 237, 0.62);
+  border-radius: 0;
+  padding: 5px 0;
+  background: transparent;
+}
+
+.farm-ai__input-wrap:focus-within { border-color: #fff; background: transparent; }
+.farm-ai__input-wrap input { font-size: 14px; }
+.farm-ai__input-wrap input::placeholder { color: rgba(247, 245, 237, 0.58); }
+.farm-ai__input-wrap > button { width: 42px; height: 42px; border-radius: 50%; background: transparent; color: #f5f3eb; }
+.farm-ai__input-wrap > button:hover:not(:disabled) { background: rgba(247, 245, 237, 0.12); }
+.farm-ai__input-wrap > button:disabled { opacity: 0.48; }
+
+.farm-ai__composer > p {
+  margin-top: 12px;
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  text-align: left;
+}
+
+@media (max-width: 700px) {
+  .farm-ai__inner { padding: 90px 20px 22px; }
+  .farm-ai__product-line { margin-bottom: 25px; font-size: 7px; }
+  .farm-ai__copy h1 { font-size: clamp(55px, 13.5vw, 92px); line-height: 0.8; }
+  .farm-ai__intro { margin-top: 19px; font-size: 7px; letter-spacing: 0.1em; }
+  .farm-ai__actions { gap: 22px; margin-top: 21px; }
+  .farm-ai__primary, .farm-ai__secondary { font-size: 7px; }
+  .farm-ai__folio { right: 11px; font-size: 6px; }
+  .farm-ai__folio span { height: 74px; }
+  .farm-ai__bottom-rail { grid-template-columns: 1fr auto; gap: 8px; font-size: 6px; }
+  .farm-ai__bottom-rail > span:last-child { display: none; }
+  .farm-ai__scroll-cue { gap: 7px; font-size: 6px !important; }
+  .farm-ai__scroll-cue i { width: 25px; height: 25px; }
+  .farm-ai__chat-head { min-height: 72px; padding: 0 20px; }
+  .farm-ai__chat-brand h2 { font-size: 20px; }
+  .farm-ai__messages { padding: 54px 20px 28px; }
+  .farm-ai__composer { padding: 0 20px max(18px, env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 380px) {
+  .farm-ai__copy h1 { font-size: 52px; }
+  .farm-ai__folio { display: none; }
+  .farm-ai__actions { gap: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .farm-ai__hero *,
+  .farm-ai__hero *::before,
+  .farm-ai__hero *::after {
+    animation-duration: 160ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 160ms !important;
+  }
+
+  .farm-ai__copy h1 > span,
+  .farm-ai__copy h1 > em { clip-path: none; }
+
+  .farm-ai__chat { transform: none; }
+}

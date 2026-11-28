@@ -50,16 +50,6 @@ function makeReply(message, countryName) {
   };
 }
 
-function FieldContours() {
-  return (
-    <svg className="farm-ai__contours" viewBox="0 0 600 500" aria-hidden="true">
-      <path d="M28 247C94 112 216 50 334 83c127 36 178 160 237 189M15 284C88 147 212 83 330 116c126 35 182 159 252 187M11 323C83 181 211 119 327 151c123 34 180 158 255 186M21 360C93 215 207 154 324 187c120 34 183 159 247 188M46 394C116 253 209 191 319 224c117 35 174 156 222 184" />
-      <path d="M40 153C149 71 252 63 339 93c96 33 136 102 206 144M30 181C144 98 249 91 334 122c91 33 139 101 216 143M55 210C159 130 254 123 332 151c83 30 136 95 214 137" />
-      <path d="M168 45C211 101 220 156 202 218c-16 56-2 104 43 158M241 32C278 94 283 148 264 207c-17 56-5 105 38 158M317 38C346 95 346 147 329 200c-17 53-9 103 25 152" />
-    </svg>
-  );
-}
-
 function ChatMark() {
   return (
     <span className="farm-ai__mark" aria-hidden="true">
@@ -174,12 +164,6 @@ export default function FarmAICopilot({ selectedCountryCode }) {
     }, 520);
   };
 
-  const openWithPrompt = (prompt, event) => {
-    triggerRef.current = event.currentTarget;
-    setIsOpen(true);
-    window.setTimeout(() => sendMessage(prompt), 120);
-  };
-
   const closeChat = () => {
     setIsOpen(false);
     window.setTimeout(() => triggerRef.current?.focus(), 60);
@@ -208,7 +192,7 @@ export default function FarmAICopilot({ selectedCountryCode }) {
           <div className="farm-ai__chat-brand">
             <ChatMark />
             <div>
-              <h2 id="farm-ai-chat-title">Farm AI Copilot</h2>
+              <h2 id="farm-ai-chat-title">Ask anything</h2>
               <p><span className="farm-ai__online-dot" /> Sample mode · {country.name}</p>
             </div>
           </div>
@@ -289,13 +273,13 @@ export default function FarmAICopilot({ selectedCountryCode }) {
         <div className="farm-ai__inner">
           <div className="farm-ai__hero-grid">
             <div className="farm-ai__copy">
-              <p className="farm-ai__product-line"><ChatMark /> AgriDroneWorld <span>/</span> FARM AI COPILOT</p>
+              <p className="farm-ai__product-line"><ChatMark /> AGRIDRONEWORLD <span>/</span> FIELD AI</p>
               <h1 id="farm-ai-title">
                 <span>Intelligence</span>
                 <span>in every</span>
                 <em>acre.</em>
               </h1>
-              <p className="farm-ai__intro">Ask a question. Explore the aircraft. See your next field decision in a new light.</p>
+              <p className="farm-ai__intro">FIELD KNOWLEDGE. CLEARER DECISIONS.</p>
               <div className="farm-ai__actions">
                 <button ref={triggerRef} type="button" className="farm-ai__primary" onClick={() => setIsOpen(true)} aria-haspopup="dialog" aria-expanded={isOpen}>
                   Talk to Farm AI
@@ -303,33 +287,8 @@ export default function FarmAICopilot({ selectedCountryCode }) {
                 </button>
                 <Link className="farm-ai__secondary" to="/find-my-drone">Find my drone</Link>
               </div>
-              <div className="farm-ai__prompt-row" aria-label="Try a Farm AI Copilot prompt">
-                {suggestedPrompts.map((item) => (
-                  <button key={item.label} type="button" onClick={(event) => openWithPrompt(item.prompt, event)} aria-haspopup="dialog">
-                    {item.label}
-                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h10m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                  </button>
-                ))}
-              </div>
             </div>
 
-            <div className="farm-ai__scene" role="img" aria-label="Illustrative field map and drone preview, not live telemetry">
-              <div className="farm-ai__scene-orbit" />
-              <FieldContours />
-              <svg className="farm-ai__flight-path" viewBox="0 0 500 400" aria-hidden="true">
-                <path d="M54 316c63-31 42-98 101-126s82 37 126 6 34-105 90-111 63 50 101 28" />
-                <path d="M88 349c59-49 32-101 92-138s82 32 121 1 43-98 91-104 64 39 88 21" />
-              </svg>
-              <div className="farm-ai__scene-label farm-ai__scene-label--top"><span /> ILLUSTRATIVE FIELD MAP</div>
-              <div className="farm-ai__scene-coordinate">FIELD 04 <span>·</span> ROUTE PREVIEW</div>
-              <div className="farm-ai__scene-pin" />
-              <div className="farm-ai__scene-note">
-                <span>FARM AI COPILOT</span>
-                <strong>Find your aircraft.<br />See what fits.</strong>
-                <small>Sample interface · not live telemetry</small>
-              </div>
-              <div className="farm-ai__scene-scale" aria-hidden="true"><i /><i /><i /></div>
-            </div>
           </div>
 
           <div className="farm-ai__bottom-rail">
@@ -337,6 +296,7 @@ export default function FarmAICopilot({ selectedCountryCode }) {
             <a className="farm-ai__scroll-cue" href="#top-drones">SCROLL TO DISCOVER <i /></a>
             <span>AGRIDRONEWORLD</span>
           </div>
+          <div className="farm-ai__folio" aria-hidden="true"><span /> FIELD NOTES</div>
         </div>
       </div>
       {createPortal(chat, document.body)}

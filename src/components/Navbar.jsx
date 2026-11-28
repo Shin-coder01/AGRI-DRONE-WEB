@@ -86,6 +86,8 @@ export default function Navbar({ hasSelectedCountry, selectedCountryCode, onOpen
   const [searchOpen, setSearchOpen] = useState(false);
   const closeTimer = useRef(null);
   const searchRef = useRef(null);
+  const menuButtonRef = useRef(null);
+  const menuPanelRef = useRef(null);
   const location = useLocation();
   const selectedCountry = getCountryByCode(selectedCountryCode);
   const isImmersiveHome = location.pathname === "/";
@@ -95,6 +97,46 @@ export default function Navbar({ hasSelectedCountry, selectedCountryCode, onOpen
     setOpenMenu(null);
     setSearchOpen(false);
   }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    let focusTimer;
+    if (isImmersiveHome) {
+      document.body.style.overflow = "hidden";
+      focusTimer = window.setTimeout(() => {
+        (menuPanelRef.current?.querySelector("section a[href]") || menuPanelRef.current?.querySelector("a[href], button, input"))?.focus();
+      }, 40);
+    }
+
+    const handleMenuKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
+      if (!isImmersiveHome || event.key !== "Tab" || !menuPanelRef.current) return;
+      const panelItems = menuPanelRef.current.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      const focusable = [menuButtonRef.current, ...panelItems].filter(Boolean);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    };
+    document.addEventListener("keydown", handleMenuKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleMenuKeyDown);
+    };
+  }, [mobileOpen, isImmersiveHome]);
 
   useEffect(() => {
     const handlePointerDown = (event) => {
@@ -223,7 +265,7 @@ export default function Navbar({ hasSelectedCountry, selectedCountryCode, onOpen
           )}
         </div>
 
-        <div className="flex items-center justify-end gap-1 lg:hidden">
+        <div className={`flex items-center justify-end gap-1 lg:hidden ${isImmersiveHome ? "farm-ai-site-nav__compact-controls" : ""}`}>
           <SearchBar selectedCountryCode={selectedCountryCode} mobile />
           <button
             type="button"
@@ -234,10 +276,12 @@ export default function Navbar({ hasSelectedCountry, selectedCountryCode, onOpen
             <GlobeIcon />
           </button>
           <button
+            ref={menuButtonRef}
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-gray-900 hover:bg-gray-100"
-            aria-label="Toggle navigation"
+            className={isImmersiveHome ? "farm-ai-site-nav__menu-trigger" : "inline-flex h-10 w-10 items-center justify-center rounded-md text-gray-900 hover:bg-gray-100"}
+            aria-label={mobileOpen ? "Close main menu" : "Open main menu"}
             aria-expanded={mobileOpen}
+            aria-controls="main-navigation-menu"
             onClick={() => setMobileOpen((value) => !value)}
           >
             <MenuIcon open={mobileOpen} />
@@ -245,7 +289,13 @@ export default function Navbar({ hasSelectedCountry, selectedCountryCode, onOpen
         </div>
       </nav>
 
-      <div className={`overflow-hidden border-gray-200 bg-white transition-all duration-300 lg:hidden ${mobileOpen ? "max-h-[820px] border-t" : "max-h-0"}`}>
+      <div
+        ref={menuPanelRef}
+        id="main-navigation-menu"
+        className={isImmersiveHome ? `farm-ai-site-nav__menu ${mobileOpen ? "is-open" : ""}` : `overflow-hidden border-gray-200 bg-white transition-all duration-300 lg:hidden ${mobileOpen ? "max-h-[820px] border-t" : "max-h-0"}`}
+        aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
+      >
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6">
           <div className="grid gap-3">
             {menus.map((menu) => (
@@ -269,6 +319,23 @@ export default function Navbar({ hasSelectedCountry, selectedCountryCode, onOpen
               </section>
             ))}
           </div>
+          {isImmersiveHome && (
+            <div className="farm-ai-site-nav__menu-actions">
+              <SearchBar selectedCountryCode={selectedCountryCode} compact />
+              <button type="button" onClick={() => { setMobileOpen(false); onOpenCountryModal(); }}>
+                REGION / {selectedCountry.name.toUpperCase()}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  window.dispatchEvent(new CustomEvent("farm-ai:open", { detail: { trigger: menuButtonRef.current } }));
+                }}
+              >
+                TALK TO FARM AI <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          )}
           <Link
             to="/find-my-drone"
             onClick={(event) => {

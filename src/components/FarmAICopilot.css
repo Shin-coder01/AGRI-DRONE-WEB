@@ -2320,3 +2320,33 @@
   .farm-ai__message { animation-duration: 120ms; }
   .farm-ai__reach-row .farm-ai__scroll-cue i { animation: none; }
 }
+
+.farm-ai__inner {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+}
+
+.farm-ai__hero-grid {
+  grid-column: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.farm-ai__copy {
+  width: 100%;
+  max-width: 1100px;
+  text-align: center;
+}
+
+.farm-ai__copy h1 {
+  width: 100%;
+  text-align: center;
+}
+
+.farm-ai__inline-chat {
+  grid-column: 1;
+  justify-self: center;
+  margin-inline: auto;
+}
+
+.farm-ai__reach-row { grid-column: 1; justify-self: center; }

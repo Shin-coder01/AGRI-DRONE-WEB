@@ -164,7 +164,13 @@ export default function Navbar({ hasSelectedCountry, selectedCountryCode, onOpen
   return (
     <header className={isImmersiveHome ? "farm-ai-site-nav" : "sticky top-0 z-50 border-b border-gray-200/70 bg-white/88 backdrop-blur-2xl"}>
       <nav className="mx-auto grid h-16 max-w-[1500px] grid-cols-[auto_1fr_auto] items-center gap-4 px-4 sm:px-6 lg:px-8">
-        <BrandLogo compact />
+        {isImmersiveHome ? (
+          <Link to="/" className="farm-ai-site-nav__wordmark" aria-label="AgriDroneWorld home">
+            AGRIDRONE<span>WORLD</span>
+          </Link>
+        ) : (
+          <BrandLogo compact />
+        )}
 
         <div className="hidden justify-center lg:flex">
           <div className="flex items-center gap-9">

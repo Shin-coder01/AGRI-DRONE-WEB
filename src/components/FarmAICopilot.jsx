@@ -220,7 +220,7 @@ export default function FarmAICopilot({ selectedCountryCode }) {
             <Link to="/find-my-drone">FIND MY DRONE</Link>
             <a className="farm-ai__scroll-cue" href="#top-drones" aria-label="Scroll to drone picks"><i /></a>
           </div>
-          <div className="farm-ai__folio" aria-hidden="true"><span /> PORTFOLIO</div>
+          <div className="farm-ai__folio" aria-hidden="true"><span /> DRONE CATALOG</div>
         </div>
       </div>
       <button

@@ -110,7 +110,7 @@ export default function FarmAICopilot({ selectedCountryCode }) {
   };
 
   const chat = (
-    <aside className="farm-ai__inline-chat" aria-label={"Farm AI conversation for " + country.name}>
+    <aside className={`farm-ai__inline-chat ${isTyping ? "is-responding" : ""}`} aria-label={"Farm AI conversation for " + country.name}>
       <div className="farm-ai__messages" ref={messageListRef} aria-live="polite" aria-relevant="additions text">
         {messages.map((message) => (
           <div
@@ -118,6 +118,22 @@ export default function FarmAICopilot({ selectedCountryCode }) {
             className={"farm-ai__message farm-ai__message--" + message.role}
           >
             <div className="farm-ai__message-content">
+              {message.id === "welcome" && (
+                <div className="farm-ai__assistant-signature" aria-hidden="true">
+                  <span className="farm-ai__assistant-orb">
+                    <i className="farm-ai__assistant-orbit" />
+                    <i className="farm-ai__assistant-orbit farm-ai__assistant-orbit--reverse" />
+                    <i className="farm-ai__assistant-core" />
+                  </span>
+                  <span className="farm-ai__assistant-label">
+                    <strong>FARM AI</strong>
+                    <small>FIELD ASSISTANT / SAMPLE</small>
+                  </span>
+                  <span className="farm-ai__assistant-wave">
+                    {Array.from({ length: 7 }, (_, index) => <i key={index} />)}
+                  </span>
+                </div>
+              )}
               <p>{message.text}</p>
               {message.links?.length > 0 && (
                 <div className="farm-ai__reply-links">

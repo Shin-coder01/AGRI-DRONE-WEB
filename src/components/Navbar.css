@@ -173,20 +173,45 @@
   display: none !important;
 }
 
-.farm-ai-site-nav .farm-ai-site-nav__wordmark {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 5px;
+.farm-ai-site-nav .farm-ai-site-nav__brand {
+  gap: 10px;
   color: #f7f5ed;
   font-family: "DM Mono", ui-monospace, monospace;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 500;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.1em;
   line-height: 1;
   text-decoration: none;
 }
 
-.farm-ai-site-nav .farm-ai-site-nav__wordmark span { color: #d6f26a; }
+.farm-ai-site-nav .farm-ai-site-nav__brand > span:first-child {
+  width: 52px !important;
+  height: 52px !important;
+}
+
+.farm-ai-site-nav .farm-ai-site-nav__brand > span:first-child svg {
+  width: 28px;
+  height: 28px;
+}
+
+.farm-ai-site-nav .farm-ai-site-nav__brand > span:last-child {
+  display: grid;
+  gap: 4px;
+}
+
+.farm-ai-site-nav .farm-ai-site-nav__brand > span:last-child > span {
+  color: #f7f5ed;
+  font-family: inherit;
+  font-size: 9px !important;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.farm-ai-site-nav .farm-ai-site-nav__brand > span:last-child > span.text-green-700 {
+  color: #d6f26a !important;
+}
 
 .farm-ai-site-nav > nav > div:nth-child(4).farm-ai-site-nav__compact-controls {
   display: flex !important;
@@ -347,6 +372,14 @@
 
 @media (max-width: 700px) {
   .farm-ai-site-nav > nav { height: 66px; padding-inline: 19px; }
+  .farm-ai-site-nav .farm-ai-site-nav__brand > span:first-child {
+    width: 42px !important;
+    height: 42px !important;
+  }
+  .farm-ai-site-nav .farm-ai-site-nav__brand > span:first-child svg {
+    width: 24px;
+    height: 24px;
+  }
   .farm-ai-site-nav__menu > div { justify-content: flex-start; padding: 100px 22px 30px; }
   .farm-ai-site-nav__menu > div > div.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }
   .farm-ai-site-nav__menu section a { font-size: 21px; }

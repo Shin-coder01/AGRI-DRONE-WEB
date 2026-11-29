@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import CountryRegionModal from "./components/CountryRegionModal";
 import Footer from "./components/Footer";
-import Navbar from "./components/Navbar";
+import Navbar from "./components/GlobalNavbar";
 import AccessoriesPage from "./pages/AccessoriesPage";
 import BuyingGuide from "./pages/BuyingGuide";
 import ContactPage from "./pages/ContactPage";

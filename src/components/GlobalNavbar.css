@@ -269,15 +269,51 @@
 
 .agri-global-nav__mega-inner {
   display: grid;
-  width: min(calc(100% - 48px), 1200px);
-  min-height: 176px;
-  grid-template-columns: minmax(200px, 0.65fr) 1.35fr;
-  align-items: center;
-  gap: clamp(36px, 6vw, 82px);
+  width: min(calc(100% - 48px), 1280px);
+  min-height: 316px;
+  grid-template-columns: 238px minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(30px, 4vw, 58px);
   margin: 0 auto;
-  padding: 24px 0;
+  padding: 26px 0 24px;
 }
-.agri-global-nav__mega-foot,
+.agri-global-nav__mega-sidebar {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border-right: 1px solid #e5e8e1;
+  padding-right: clamp(20px, 2.5vw, 34px);
+}
+.agri-global-nav__mega-brand {
+  width: fit-content;
+  gap: 8px !important;
+  margin-bottom: 19px;
+  color: #18211a !important;
+  text-decoration: none;
+}
+.agri-global-nav__mega-brand > span:first-child {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: #18241b !important;
+  box-shadow: none !important;
+}
+.agri-global-nav__mega-brand > span:first-child svg { width: 20px; height: 20px; }
+.agri-global-nav__mega-brand > span:last-child { display: grid; gap: 2px; }
+.agri-global-nav__mega-brand > span:last-child > span:first-child {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 16px !important;
+  font-weight: 700;
+  line-height: 0.9;
+}
+.agri-global-nav__mega-brand > span:last-child > span:last-child {
+  color: #668622 !important;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 7px !important;
+  letter-spacing: 0.2em;
+  line-height: 1;
+}
+.agri-global-nav__mega-intro > span,
 .agri-global-nav__mobile-kicker,
 .agri-global-nav__mobile-grid section > p,
 .agri-global-nav__mobile-footer {
@@ -286,8 +322,9 @@
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
+.agri-global-nav__mega-intro > span { color: #778170; }
 .agri-global-nav__mega-intro h2 {
-  margin: 0;
+  margin: 6px 0 0;
   color: #303830;
   font-family: "DM Mono", ui-monospace, monospace;
   font-size: 9px;
@@ -296,23 +333,98 @@
   line-height: 1.4;
   text-transform: uppercase;
 }
-.agri-global-nav__mega-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 30px; }
+.agri-global-nav__mega-links { display: grid; margin-top: 14px; }
 .agri-global-nav__mega-link {
   display: flex;
-  min-height: 46px;
+  min-height: 31px;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   border-bottom: 1px solid #e7e9e4;
   color: #303830;
-  font-size: 14px;
+  font-size: 11px;
   text-decoration: none;
   transition: border-color 180ms ease, color 180ms ease, padding 180ms ease;
 }
 .agri-global-nav__mega-link:hover,
 .agri-global-nav__mega-link.is-active { border-color: #91ad43; color: #536d1c; padding-inline: 4px; }
-.agri-global-nav__mega-link > span:last-child { color: #9ba393; font-size: 14px; }
-.agri-global-nav__mega-foot { display: grid; gap: 9px; color: #8b9387; writing-mode: vertical-rl; }
+.agri-global-nav__mega-link > span:last-child { color: #9ba393; font-size: 12px; }
+
+.agri-global-nav__mega-featured { display: flex; min-width: 0; flex-direction: column; }
+.agri-global-nav__mega-featured-head {
+  display: flex;
+  min-height: 38px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 12px;
+}
+.agri-global-nav__mega-featured-head > div { display: grid; gap: 4px; }
+.agri-global-nav__mega-featured-head p,
+.agri-global-nav__mega-featured-head > div > span,
+.agri-global-nav__mega-featured-head > a,
+.agri-global-nav__mega-product-meta > span {
+  margin: 0;
+  color: #71806b;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.agri-global-nav__mega-featured-head p { color: #1d291e; font-size: 9px; }
+.agri-global-nav__mega-featured-head > a { display: inline-flex; align-items: center; gap: 9px; color: #4c5e37; text-decoration: none; }
+.agri-global-nav__mega-featured-head > a:hover { color: #789332; }
+.agri-global-nav__mega-products { display: grid; min-height: 0; flex: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.agri-global-nav__mega-product {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  color: #172018;
+  text-decoration: none;
+}
+.agri-global-nav__mega-product-image {
+  position: relative;
+  display: grid;
+  height: 164px;
+  place-items: center;
+  overflow: hidden;
+  background: #f1f3ee;
+}
+.agri-global-nav__mega-product-image > span {
+  position: absolute;
+  top: 10px;
+  left: 11px;
+  z-index: 1;
+  color: #76826f;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+.agri-global-nav__mega-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px;
+  transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.agri-global-nav__mega-product-meta { display: grid; gap: 5px; padding: 10px 23px 0 0; }
+.agri-global-nav__mega-product-meta > span { color: #788275; font-size: 7px; }
+.agri-global-nav__mega-product-meta > strong {
+  overflow: hidden;
+  color: #1b241c;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.05;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.agri-global-nav__mega-product-arrow { position: absolute; right: 0; bottom: 4px; color: #89967c; font-size: 13px; }
+.agri-global-nav__mega-product:hover .agri-global-nav__mega-product-meta > strong { color: #6f8c2d; }
+@media (hover: hover) and (pointer: fine) {
+  .agri-global-nav__mega-product:hover .agri-global-nav__mega-product-image img { transform: scale(1.035); }
+}
 
 .agri-global-nav__compact-controls { display: none; }
 .agri-global-nav__menu-trigger { display: none; }

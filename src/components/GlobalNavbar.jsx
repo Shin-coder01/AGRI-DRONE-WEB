@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import BrandLogo from "./BrandLogo";
 import SearchBar from "./SearchBar";
 import { getCountryByCode } from "../data/countries";
+import { drones } from "../data/drones";
 import "./GlobalNavbar.css";
 
 const menus = [
@@ -88,6 +89,14 @@ export default function GlobalNavbar({ hasSelectedCountry, selectedCountryCode, 
   const selectedCountry = getCountryByCode(selectedCountryCode);
   const isHome = location.pathname === "/";
   const activeMenu = menus.find((menu) => menu.label === openMenu);
+  const featuredDrones = useMemo(() => {
+    const countryCode = selectedCountryCode || "in";
+    const inCountry = drones.filter((drone) => drone.countries.includes(countryCode) && drone.image?.startsWith("/"));
+    const allWithLocalImages = drones.filter((drone) => drone.image?.startsWith("/"));
+    const ordered = [...inCountry].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || (b.rating || 0) - (a.rating || 0));
+    const selected = ordered.length >= 3 ? ordered : [...ordered, ...allWithLocalImages.filter((drone) => !ordered.some((item) => item.id === drone.id))];
+    return selected.slice(0, 3);
+  }, [selectedCountryCode]);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -215,16 +224,44 @@ export default function GlobalNavbar({ hasSelectedCountry, selectedCountryCode, 
       <div id="desktop-navigation-menu" className={`agri-global-nav__mega ${activeMenu ? "is-open" : ""}`} aria-hidden={!activeMenu} inert={!activeMenu}>
         {activeMenu && (
           <div className="agri-global-nav__mega-inner">
-            <div className="agri-global-nav__mega-intro">
-              <h2>{activeMenu.label}</h2>
-            </div>
-            <div className="agri-global-nav__mega-links">
-              {activeMenu.items.map((item) => (
-                <NavLink key={`${activeMenu.label}-${item.label}`} to={item.to} onClick={() => setOpenMenu(null)} className={({ isActive }) => `agri-global-nav__mega-link ${isActive ? "is-active" : ""}`}>
-                  <span>{item.label}</span><span aria-hidden="true">↗</span>
-                </NavLink>
-              ))}
-            </div>
+            <aside className="agri-global-nav__mega-sidebar">
+              <BrandLogo compact className="agri-global-nav__mega-brand" />
+              <div className="agri-global-nav__mega-intro">
+                <span>Explore / {String(menus.findIndex((menu) => menu.label === activeMenu.label) + 1).padStart(2, "0")}</span>
+                <h2>{activeMenu.label}</h2>
+              </div>
+              <nav className="agri-global-nav__mega-links" aria-label={`${activeMenu.label} links`}>
+                {activeMenu.items.map((item) => (
+                  <NavLink key={`${activeMenu.label}-${item.label}`} to={item.to} onClick={() => setOpenMenu(null)} className={({ isActive }) => `agri-global-nav__mega-link ${isActive ? "is-active" : ""}`}>
+                    <span>{item.label}</span><span aria-hidden="true">↗</span>
+                  </NavLink>
+                ))}
+              </nav>
+            </aside>
+            <section className="agri-global-nav__mega-featured" aria-label="Featured agriculture drones">
+              <div className="agri-global-nav__mega-featured-head">
+                <div>
+                  <p>Popular in {selectedCountry?.name || "your region"}</p>
+                  <span>FIELD-READY DRONES</span>
+                </div>
+                <Link to="/compare" onClick={() => setOpenMenu(null)}>Compare the range <span aria-hidden="true">↗</span></Link>
+              </div>
+              <div className="agri-global-nav__mega-products">
+                {featuredDrones.map((drone, index) => (
+                  <NavLink key={drone.id} to={`/review/${drone.id}`} onClick={() => setOpenMenu(null)} className="agri-global-nav__mega-product">
+                    <span className="agri-global-nav__mega-product-image">
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <img src={drone.image} alt={drone.name} />
+                    </span>
+                    <span className="agri-global-nav__mega-product-meta">
+                      <span>{drone.brand} / {drone.tank} TANK</span>
+                      <strong>{drone.name}</strong>
+                    </span>
+                    <span className="agri-global-nav__mega-product-arrow" aria-hidden="true">↗</span>
+                  </NavLink>
+                ))}
+              </div>
+            </section>
           </div>
         )}
       </div>

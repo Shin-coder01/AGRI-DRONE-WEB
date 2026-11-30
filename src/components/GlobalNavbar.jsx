@@ -165,7 +165,7 @@ export default function GlobalNavbar({ hasSelectedCountry, selectedCountryCode, 
   };
 
   return (
-    <header ref={headerRef} className="agri-global-nav" onMouseLeave={closeDropdown}>
+    <header ref={headerRef} className={`agri-global-nav ${isHome ? "agri-global-nav--home" : ""}`} onMouseLeave={closeDropdown}>
       <nav className="agri-global-nav__bar" aria-label="Main navigation">
         <BrandLogo compact className="agri-global-nav__brand" />
 
@@ -225,7 +225,6 @@ export default function GlobalNavbar({ hasSelectedCountry, selectedCountryCode, 
                 </NavLink>
               ))}
             </div>
-            <div className="agri-global-nav__mega-foot"><span>Built for the field</span><span>AGRI / DRONE / WORLD</span></div>
           </div>
         )}
       </div>

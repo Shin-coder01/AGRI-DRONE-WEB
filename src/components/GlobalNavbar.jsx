@@ -216,7 +216,7 @@ export default function GlobalNavbar({ hasSelectedCountry, selectedCountryCode, 
         {activeMenu && (
           <div className="agri-global-nav__mega-inner">
             <div className="agri-global-nav__mega-intro">
-              <p>Explore AgriDroneWorld</p><h2>{activeMenu.label}</h2><span>Field knowledge for better drone decisions.</span>
+              <h2>{activeMenu.label}</h2>
             </div>
             <div className="agri-global-nav__mega-links">
               {activeMenu.items.map((item) => (
